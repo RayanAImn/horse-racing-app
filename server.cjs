@@ -9,13 +9,20 @@ app.use(express.json());
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
+  port: parseInt(process.env.DB_PORT, 10) || 3306,
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
+  waitForConnections: true,
+  connectionLimit: 10,
 });
 
 app.get('/health', (_, res) => res.send('OK'));
+
+// Root route provides a friendly message instead of "Cannot GET /"
+app.get('/', (_, res) => {
+  res.send('Horse Racing API is running. Try GET /health or GET /api/reports/winning-trainers');
+});
 
 // Example report: winning trainers (you can add more later)
 app.get('/api/reports/winning-trainers', async (_, res) => {
@@ -33,6 +40,22 @@ app.get('/api/reports/winning-trainers', async (_, res) => {
   } catch (e) { res.status(400).json({ error: e.message }); }
 });
 
-app.listen(process.env.PORT, () =>
-  console.log(`API running at http://localhost:${process.env.PORT}`)
-);
+const PORT = parseInt(process.env.PORT, 10) || 4000;
+
+// Startup: verify DB connectivity then start server
+async function startServer() {
+  try {
+    // quick test query
+    await pool.query('SELECT 1');
+    console.log('Successfully connected to the database');
+  } catch (err) {
+    console.error('Database connection failed:', err.message || err);
+    // continue starting the server so health checks still work
+  }
+
+  app.listen(PORT, () =>
+    console.log(`API running at http://localhost:${PORT}`)
+  );
+}
+
+startServer();

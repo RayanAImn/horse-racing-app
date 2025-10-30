@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 142 71% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 142 71% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 142 71% 15%;
+
+    --primary: 142 71% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 142 20% 92%;
+    --secondary-foreground: 142 71% 15%;
+
+    --muted: 142 20% 92%;
+    --muted-foreground: 142 15% 45%;
+
+    --accent: 45 100% 51%;
+    --accent-foreground: 142 71% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 142 20% 85%;
+    --input: 142 20% 85%;
+    --ring: 142 71% 35%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 142 25% 97%;
+    --sidebar-foreground: 142 71% 15%;
+    --sidebar-primary: 142 71% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 142 20% 92%;
+    --sidebar-accent-foreground: 142 71% 15%;
+    --sidebar-border: 142 20% 85%;
+    --sidebar-ring: 142 71% 35%;
+
+    --winner-gold: 45 100% 51%;
+  }
+
+  .dark {
+    --background: 142 45% 8%;
+    --foreground: 142 20% 95%;
+
+    --card: 142 40% 12%;
+    --card-foreground: 142 20% 95%;
+
+    --popover: 142 40% 12%;
+    --popover-foreground: 142 20% 95%;
+
+    --primary: 142 71% 45%;
+    --primary-foreground: 142 71% 10%;
+
+    --secondary: 142 30% 18%;
+    --secondary-foreground: 142 20% 95%;
+
+    --muted: 142 30% 18%;
+    --muted-foreground: 142 15% 65%;
+
+    --accent: 45 100% 51%;
+    --accent-foreground: 142 71% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 142 20% 95%;
+
+    --border: 142 30% 18%;
+    --input: 142 30% 18%;
+    --ring: 142 71% 45%;
+    
+    --sidebar-background: 142 45% 10%;
+    --sidebar-foreground: 142 20% 95%;
+    --sidebar-primary: 142 71% 45%;
+    --sidebar-primary-foreground: 142 71% 10%;
+    --sidebar-accent: 142 30% 18%;
+    --sidebar-accent-foreground: 142 20% 95%;
+    --sidebar-border: 142 30% 18%;
+    --sidebar-ring: 142 71% 45%;
+
+    --winner-gold: 45 100% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
